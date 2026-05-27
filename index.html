@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taverna dei Baldi – Prosciutteria · Arzignano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F5EDD8;
+    --parchment: #EDE0C4;
+    --warm-tan: #C8A97E;
+    --terracotta: #A0522D;
+    --dark-wood: #3B2314;
+    --charcoal: #2C2018;
+    --ink: #1A1208;
+    --sage: #7A8C6E;
+    --wine: #6B2737;
+    --gold: #B8860B;
+    --light-sage: #C8D4BE;
+    --off-white: #FAF5EC;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--cream);
+    color: var(--charcoal);
+    font-family: 'Libre Baskerville', Georgia, serif;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(245, 237, 216, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--warm-tan);
+  }
+
+  .nav-logo {
+    font-family: 'IM Fell English', serif;
+    font-size: 1.25rem;
+    color: var(--dark-wood);
+    letter-spacing: 0.03em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--dark-wood);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    transition: border-color 0.3s, color 0.3s;
+  }
+
+  .nav-links a:hover {
+    color: var(--terracotta);
+    border-color: var(--terracotta);
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-ornament {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px;
+    height: 700px;
+    opacity: 0.06;
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 1s ease both;
+  }
+
+  .hero-title {
+    font-family: 'IM Fell English', serif;
+    font-size: clamp(3.5rem, 9vw, 7.5rem);
+    line-height: 1.0;
+    color: var(--dark-wood);
+    margin-bottom: 0.4rem;
+    animation: fadeUp 1s 0.15s ease both;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--terracotta);
+  }
+
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    color: var(--warm-tan);
+    margin-bottom: 3rem;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+
+  .hero-divider {
+    width: 120px;
+    height: 1px;
+    background: var(--warm-tan);
+    margin: 0 auto 2.5rem;
+    animation: expandW 1.2s 0.5s ease both;
+  }
+
+  .hero-tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--charcoal);
+    max-width: 480px;
+    line-height: 1.7;
+    animation: fadeUp 1s 0.45s ease both;
+    margin-bottom: 3rem;
+  }
+
+  .cta-group {
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 1s 0.6s ease both;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 0.9rem 2.4rem;
+    background: var(--dark-wood);
+    color: var(--cream);
+    font-family: 'Libre Baskerville', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--dark-wood);
+    transition: background 0.3s, color 0.3s;
+  }
+
+  .btn-primary:hover {
+    background: var(--terracotta);
+    border-color: var(--terracotta);
+  }
+
+  .btn-outline {
+    display: inline-block;
+    padding: 0.9rem 2.4rem;
+    background: transparent;
+    color: var(--dark-wood);
+    font-family: 'Libre Baskerville', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--dark-wood);
+    transition: background 0.3s, color 0.3s;
+  }
+
+  .btn-outline:hover {
+    background: var(--dark-wood);
+    color: var(--cream);
+  }
+
+  /* scroll cue */
+  .scroll-cue {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    animation: fadeUp 1s 1s ease both;
+  }
+
+  .scroll-cue span {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--warm-tan);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: var(--warm-tan);
+    animation: scrollPulse 2s infinite;
+  }
+
+  /* ---- BAND ---- */
+  .band {
+    background: var(--dark-wood);
+    color: var(--cream);
+    padding: 1.2rem 3rem;
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+
+  .band-item {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .band-item svg {
+    width: 16px;
+    height: 16px;
+    opacity: 0.7;
+  }
+
+  /* ---- SECTION COMMONS ---- */
+  section {
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'IM Fell English', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--dark-wood);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--terracotta);
+  }
+
+  .ornament-line {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .ornament-line::before,
+  .ornament-line::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--warm-tan);
+  }
+
+  .ornament-diamond {
+    width: 6px;
+    height: 6px;
+    background: var(--terracotta);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  /* ---- ABOUT ---- */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-text p {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: var(--charcoal);
+    margin-bottom: 1.3rem;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-frame {
+    width: 100%;
+    aspect-ratio: 4/5;
+    background: var(--parchment);
+    border: 2px solid var(--warm-tan);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .about-frame::before {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: 1px solid var(--warm-tan);
+    opacity: 0.4;
+  }
+
+  .about-frame-icon {
+    font-family: 'IM Fell English', serif;
+    font-size: 7rem;
+    color: var(--warm-tan);
+    opacity: 0.3;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .about-badge {
+    position: absolute;
+    bottom: -1.5rem;
+    right: -1.5rem;
+    width: 110px;
+    height: 110px;
+    background: var(--terracotta);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--cream);
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(160,82,45,0.3);
+  }
+
+  .about-badge .badge-num {
+    font-family: 'IM Fell English', serif;
+    font-size: 2rem;
+    line-height: 1;
+  }
+
+  .about-badge .badge-text {
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.2rem;
+    opacity: 0.85;
+  }
+
+  /* ---- MENU HIGHLIGHTS ---- */
+  .menu-section {
+    background: var(--parchment);
+    border-top: 1px solid var(--warm-tan);
+    border-bottom: 1px solid var(--warm-tan);
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+    margin-top: 3rem;
+  }
+
+  .menu-card {
+    background: var(--off-white);
+    border: 1px solid var(--warm-tan);
+    padding: 2rem 1.8rem;
+    position: relative;
+    transition: transform 0.3s;
+  }
+
+  .menu-card::before {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border: 1px solid rgba(200,169,126,0.2);
+    pointer-events: none;
+  }
+
+  .menu-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .menu-card-icon {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    display: block;
+    line-height: 1;
+  }
+
+  .menu-card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--dark-wood);
+    margin-bottom: 0.6rem;
+    font-style: italic;
+  }
+
+  .menu-card-desc {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: #5a4a38;
+  }
+
+  .menu-card-tag {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    border: 1px solid var(--terracotta);
+    padding: 0.25rem 0.6rem;
+  }
+
+  .menu-cta {
+    text-align: center;
+    margin-top: 3.5rem;
+  }
+
+  /* ---- FEATURES STRIP ---- */
+  .features-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+
+  .feature-item {
+    padding: 3rem 2rem;
+    border-right: 1px solid var(--warm-tan);
+    border-bottom: 1px solid var(--warm-tan);
+    text-align: center;
+  }
+
+  .feature-item:nth-child(4n) { border-right: none; }
+  .feature-item:nth-child(n+5) { border-bottom: none; }
+
+  .feature-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .feature-title {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--dark-wood);
+    margin-bottom: 0.5rem;
+  }
+
+  .feature-desc {
+    font-size: 0.82rem;
+    color: #6a5a48;
+    line-height: 1.65;
+  }
+
+  /* ---- REVIEWS ---- */
+  .reviews-section {
+    background: var(--dark-wood);
+    color: var(--cream);
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .review-card {
+    border: 1px solid rgba(200,169,126,0.25);
+    padding: 2rem;
+    position: relative;
+  }
+
+  .review-quote {
+    font-family: 'IM Fell English', serif;
+    font-size: 4rem;
+    color: var(--terracotta);
+    line-height: 0.8;
+    margin-bottom: 1rem;
+    opacity: 0.7;
+  }
+
+  .review-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: var(--parchment);
+    margin-bottom: 1.5rem;
+  }
+
+  .review-author {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--warm-tan);
+  }
+
+  .stars {
+    color: var(--gold);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.1em;
+  }
+
+  .rating-banner {
+    text-align: center;
+    margin-bottom: 3rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .rating-number {
+    font-family: 'IM Fell English', serif;
+    font-size: 4.5rem;
+    color: var(--cream);
+    line-height: 1;
+  }
+
+  .rating-detail {
+    text-align: left;
+  }
+
+  .rating-detail .stars-big {
+    font-size: 1.4rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+
+  .rating-detail p {
+    font-size: 0.78rem;
+    color: var(--warm-tan);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+
+  /* ---- INFO / MAP ---- */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .info-block {
+    margin-bottom: 2.5rem;
+  }
+
+  .info-block-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 0.6rem;
+  }
+
+  .info-block-content {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--dark-wood);
+    line-height: 1.6;
+  }
+
+  .hours-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+
+  .hours-table tr {
+    border-bottom: 1px solid var(--parchment);
+  }
+
+  .hours-table td {
+    padding: 0.5rem 0;
+    color: var(--charcoal);
+  }
+
+  .hours-table td:last-child {
+    text-align: right;
+    color: var(--terracotta);
+    font-style: italic;
+  }
+
+  .map-placeholder {
+    width: 100%;
+    aspect-ratio: 16/10;
+    background: var(--parchment);
+    border: 1px solid var(--warm-tan);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 1rem;
+    text-decoration: none;
+    transition: background 0.3s;
+  }
+
+  .map-placeholder:hover {
+    background: var(--warm-tan);
+  }
+
+  .map-placeholder span {
+    font-family: 'IM Fell English', serif;
+    font-size: 1.1rem;
+    color: var(--dark-wood);
+  }
+
+  .map-placeholder small {
+    font-size: 0.75rem;
+    color: var(--terracotta);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--ink);
+    color: rgba(245,237,216,0.65);
+    padding: 3rem 2rem;
+    text-align: center;
+    font-size: 0.82rem;
+    line-height: 1.8;
+    position: relative;
+    z-index: 1;
+  }
+
+  footer .footer-logo {
+    font-family: 'IM Fell English', serif;
+    font-size: 1.8rem;
+    color: var(--cream);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  footer a {
+    color: var(--warm-tan);
+    text-decoration: none;
+  }
+
+  footer a:hover { color: var(--cream); }
+
+  footer .footer-divider {
+    width: 60px;
+    height: 1px;
+    background: var(--warm-tan);
+    margin: 1.5rem auto;
+    opacity: 0.3;
+  }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes expandW {
+    from { width: 0; opacity: 0; }
+    to { width: 120px; opacity: 1; }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { transform: scaleY(1); opacity: 1; }
+    50% { transform: scaleY(0.6); opacity: 0.4; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    .about-grid, .info-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .features-strip { grid-template-columns: 1fr 1fr; }
+    .feature-item:nth-child(2n) { border-right: none; }
+    .feature-item:nth-child(n+3) { border-bottom: none; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .band { gap: 1.5rem; padding: 1rem; }
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 1rem; }
+    .nav-links { display: none; }
+    .features-strip { grid-template-columns: 1fr; }
+    .feature-item { border-right: none; }
+    .feature-item:last-child { border-bottom: none; }
+  }
+
+  /* italic serif accent */
+  .serif-accent {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--terracotta);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Taverna dei Baldi</a>
+  <ul class="nav-links">
+    <li><a href="#storia">La Nostra Storia</a></li>
+    <li><a href="#menu">Il Menù</a></li>
+    <li><a href="#recensioni">Recensioni</a></li>
+    <li><a href="#vieni">Vieni a Trovarci</a></li>
+    <li><a href="https://mycontactlessmenu.mycia.it/r/q/D5iLOQsN1/menu" target="_blank" class="btn-primary" style="padding:0.5rem 1.3rem; font-size:0.72rem;">Prenota</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <!-- ornament SVG -->
+  <svg class="hero-bg-ornament" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="250" cy="250" r="240" stroke="#3B2314" stroke-width="1"/>
+    <circle cx="250" cy="250" r="210" stroke="#3B2314" stroke-width="0.5"/>
+    <circle cx="250" cy="250" r="170" stroke="#3B2314" stroke-width="1"/>
+    <line x1="250" y1="10" x2="250" y2="490" stroke="#3B2314" stroke-width="0.5"/>
+    <line x1="10" y1="250" x2="490" y2="250" stroke="#3B2314" stroke-width="0.5"/>
+    <line x1="80" y1="80" x2="420" y2="420" stroke="#3B2314" stroke-width="0.5"/>
+    <line x1="420" y1="80" x2="80" y2="420" stroke="#3B2314" stroke-width="0.5"/>
+    <polygon points="250,30 470,470 30,470" stroke="#3B2314" stroke-width="0.5" fill="none"/>
+    <polygon points="250,470 30,30 470,30" stroke="#3B2314" stroke-width="0.5" fill="none"/>
+    <rect x="120" y="120" width="260" height="260" stroke="#3B2314" stroke-width="0.5" fill="none" transform="rotate(15 250 250)"/>
+  </svg>
+
+  <p class="hero-eyebrow">Arzignano, Vicenza · Dal cuore del Veneto</p>
+  <h1 class="hero-title">Taverna<br><em>dei Baldi</em></h1>
+  <p class="hero-subtitle">Prosciutteria · Bruschetteria · Osteria</p>
+  <div class="hero-divider"></div>
+  <p class="hero-tagline">Dove la semplicità di una bruschetta si trasforma in un momento di pura qualità.</p>
+  <div class="cta-group">
+    <a href="https://www.google.com/maps/reserve/v/dine/c/lHJ0-bAkwbg" target="_blank" class="btn-primary">Prenota un Tavolo</a>
+    <a href="https://mycontactlessmenu.mycia.it/r/q/D5iLOQsN1/menu" target="_blank" class="btn-outline">Scopri il Menù</a>
+  </div>
+
+  <div class="scroll-cue">
+    <span>Scorri</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- BAND -->
+<div class="band">
+  <div class="band-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+    Corso Mazzini 29, Arzignano
+  </div>
+  <div class="band-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    Aperto · Chiude 22:30
+  </div>
+  <div class="band-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+    0444 477278
+  </div>
+  <div class="band-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    4,6 · 417 Recensioni Google
+  </div>
+  <div class="band-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+    Wi-Fi · Cani ammessi · Dehors
+  </div>
+</div>
+
+<!-- STORIA -->
+<section id="storia">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p class="section-label">La Nostra Storia</p>
+        <h2 class="section-title">Un luogo piccolo,<br>un'anima <em>grande</em></h2>
+        <div class="ornament-line"><div class="ornament-diamond"></div></div>
+        <p>Nel cuore di Arzignano, lungo il vivace Corso Mazzini, si nasconde la Taverna dei Baldi — un piccolo locale dal carattere autentico, gestito con passione e dedizione da <span class="serif-accent">Massimo ed Elisa</span>.</p>
+        <p>Qui tutto parla di cura: i prodotti scelti con attenzione, le bruschette preparate con impasti diversi, il prosciutto tagliato a mano. Un posto dove si entra come ospiti e si esce come amici.</p>
+        <p>La filosofia è semplice: qualità senza compromessi, accoglienza vera, e quella rara capacità di trasformare una serata ordinaria in un ricordo straordinario.</p>
+      </div>
+
+      <div class="about-visual reveal">
+        <div class="about-frame">
+          <span class="about-frame-icon">🍖</span>
+        </div>
+        <div class="about-badge">
+          <span class="badge-num">4,6</span>
+          <span class="badge-text">Google<br>Rating</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<div class="features-strip">
+  <div class="feature-item reveal">
+    <span class="feature-icon">🌾</span>
+    <p class="feature-title">Senza Glutine</p>
+    <p class="feature-desc">Tanti impasti alternativi per chi ha intolleranze. Mangiare bene è un diritto di tutti.</p>
+  </div>
+  <div class="feature-item reveal">
+    <span class="feature-icon">🥛</span>
+    <p class="feature-title">Senza Lattosio</p>
+    <p class="feature-desc">Opzioni senza lattosio sempre disponibili, senza rinunciare al gusto.</p>
+  </div>
+  <div class="feature-item reveal">
+    <span class="feature-icon">🍷</span>
+    <p class="feature-title">Vini & Birre</p>
+    <p class="feature-desc">Selezione di vini regionali e birre artigianali abbinate ai piatti del giorno.</p>
+  </div>
+  <div class="feature-item reveal">
+    <span class="feature-icon">🍮</span>
+    <p class="feature-title">Dolci Fatti in Casa</p>
+    <p class="feature-desc">Chiudi la serata con una dolcezza preparata in cucina ogni giorno.</p>
+  </div>
+</div>
+
+<!-- MENU -->
+<section id="menu" class="menu-section">
+  <div class="section-inner">
+    <div style="text-align:center" class="reveal">
+      <p class="section-label">Cosa Mangiamo</p>
+      <h2 class="section-title">Il Menù della <em>Taverna</em></h2>
+      <div class="ornament-line"><div class="ornament-diamond"></div></div>
+      <p style="font-family:'Playfair Display',serif; font-style:italic; color:#6a5a48; max-width:520px; margin:0 auto; line-height:1.7; font-size:1.05rem;">Una selezione di prodotti di eccellenza del territorio, da gustare con calma e buona compagnia.</p>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-card reveal">
+        <span class="menu-card-icon">🍖</span>
+        <p class="menu-card-name">Taglieri di Prosciutto</p>
+        <p class="menu-card-desc">Prosciutti selezionati, crudi e cotti, tagliati al momento per preservare tutto il sapore. Accompagnati da formaggi locali e salumi artigianali.</p>
+        <span class="menu-card-tag">✦ Il nostro punto di forza</span>
+      </div>
+
+      <div class="menu-card reveal">
+        <span class="menu-card-icon">🥖</span>
+        <p class="menu-card-name">Bruschette Gourmet</p>
+        <p class="menu-card-desc">Pane artigianale tostato al momento, con condimenti creativi che cambiano con le stagioni. Disponibili in versione gluten free e con impasti alternativi.</p>
+        <span class="menu-card-tag">✦ Gluten free disponibile</span>
+      </div>
+
+      <div class="menu-card reveal">
+        <span class="menu-card-icon">🍷</span>
+        <p class="menu-card-name">Vini del Veneto</p>
+        <p class="menu-card-desc">Una carta dei vini che celebra il territorio vicentino e veneto, con proposte per ogni palato e portafoglio. Birre artigianali in bottiglia e spillate.</p>
+        <span class="menu-card-tag">✦ Selezione artigianale</span>
+      </div>
+
+      <div class="menu-card reveal">
+        <span class="menu-card-icon">🧀</span>
+        <p class="menu-card-name">Formaggi & Salumi</p>
+        <p class="menu-card-desc">Una selezione accurata di formaggi italiani DOP e salumi artigianali da abbinare ai vini o gustare in purezza, con miele e confetture fatte in casa.</p>
+        <span class="menu-card-tag">✦ Prodotti DOP</span>
+      </div>
+
+      <div class="menu-card reveal">
+        <span class="menu-card-icon">🍮</span>
+        <p class="menu-card-name">Dolci Artigianali</p>
+        <p class="menu-card-desc">Il tocco finale perfetto: torte fatte in casa, crème, mousse. Tutto preparato in giornata con ingredienti freschi, anche in versione senza glutine.</p>
+        <span class="menu-card-tag">✦ Fatto in casa ogni giorno</span>
+      </div>
+
+      <div class="menu-card reveal" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; background: var(--dark-wood); border-color: var(--dark-wood);">
+        <span class="menu-card-icon">📋</span>
+        <p class="menu-card-name" style="color:var(--cream);">Menù Completo</p>
+        <p class="menu-card-desc" style="color:rgba(245,237,216,0.75);">Consulta il nostro menù digitale aggiornato per scoprire tutte le proposte del giorno.</p>
+        <a href="https://mycontactlessmenu.mycia.it/r/q/D5iLOQsN1/menu" target="_blank" class="btn-primary" style="margin-top:1.5rem; background:var(--terracotta); border-color:var(--terracotta);">Vedi il Menù</a>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:3rem; padding:2rem; background:rgba(200,169,126,0.15); border:1px solid var(--warm-tan);" class="reveal">
+      <p style="font-size:0.82rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--terracotta); margin-bottom:0.5rem;">📦 Take Away</p>
+      <p style="font-family:'Playfair Display',serif; font-style:italic; color:var(--dark-wood); font-size:1rem;">Le bruschette sono disponibili anche da asporto. Chiama il <strong>0444 477278</strong> per ordinare.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="recensioni" class="reviews-section">
+  <div class="section-inner">
+    <div style="text-align:center" class="reveal">
+      <p class="section-label" style="color:var(--warm-tan);">Cosa Dicono di Noi</p>
+      <h2 class="section-title" style="color:var(--cream);">Le Voci dei <em>Nostri Ospiti</em></h2>
+      <div class="ornament-line"><div class="ornament-diamond"></div></div>
+    </div>
+
+    <div class="rating-banner reveal">
+      <span class="rating-number">4,6</span>
+      <div class="rating-detail">
+        <div class="stars-big">★★★★★</div>
+        <p>417 Recensioni su Google</p>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">Se volete mangiare del buon prosciutto e sentirvi coccolati, questo è il posto giusto. Prosciutteria piccola ed accogliente, prodotti di qualità e servizio premuroso.</p>
+        <p class="review-author">— Albert Travels & Food</p>
+      </div>
+
+      <div class="review-card reveal">
+        <div class="review-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">«Andiamo a mangiare una bruschetta?» — la semplicità di questa frase si trasforma in una cena con tanta qualità dei prodotti e cura nei dettagli.</p>
+        <p class="review-author">— Cristian Salvadore</p>
+      </div>
+
+      <div class="review-card reveal">
+        <div class="review-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">Piccolo e intimo locale nel centro di Arzignano. Gestito da Massimo ed Elisa, due persone meravigliose che vi permetteranno di gustare i migliori prodotti del territorio.</p>
+        <p class="review-author">— Ketty Miotello</p>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:3rem" class="reveal">
+      <a href="https://www.google.com/search?q=Prosciutteria+Taverna+Dei+Baldi+Recensioni" target="_blank" class="btn-outline" style="border-color:var(--warm-tan); color:var(--cream);">Leggi tutte le recensioni</a>
+    </div>
+  </div>
+</section>
+
+<!-- INFO -->
+<section id="vieni">
+  <div class="section-inner">
+    <div class="info-grid">
+      <div class="reveal">
+        <p class="section-label">Vieni a Trovarci</p>
+        <h2 class="section-title">Dove <em>Siamo</em></h2>
+        <div class="ornament-line"><div class="ornament-diamond"></div></div>
+
+        <div class="info-block">
+          <p class="info-block-label">📍 Indirizzo</p>
+          <p class="info-block-content">Corso Giuseppe Mazzini, 29<br>36071 Arzignano (VI)</p>
+        </div>
+
+        <div class="info-block">
+          <p class="info-block-label">📞 Telefono</p>
+          <p class="info-block-content"><a href="tel:0444477278" style="color:var(--dark-wood); text-decoration:none;">0444 477278</a></p>
+        </div>
+
+        <div class="info-block">
+          <p class="info-block-label">🕐 Orari di Apertura</p>
+          <table class="hours-table">
+            <tr><td>Lunedì</td><td>18:00 – 22:30</td></tr>
+            <tr><td>Martedì</td><td>18:00 – 22:30</td></tr>
+            <tr><td>Mercoledì</td><td>18:00 – 22:30</td></tr>
+            <tr><td>Giovedì</td><td>18:00 – 22:30</td></tr>
+            <tr><td>Venerdì</td><td>18:00 – 22:30</td></tr>
+            <tr><td>Sabato</td><td>18:00 – 22:30</td></tr>
+            <tr><td>Domenica</td><td>18:00 – 22:30</td></tr>
+          </table>
+          <p style="font-size:0.78rem; color:#8a7a68; margin-top:0.8rem; font-style:italic;">Gli orari possono variare in occasione di ferie o festività. Seguici su Google per aggiornamenti.</p>
+        </div>
+
+        <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:2rem;">
+          <a href="https://www.google.com/maps/reserve/v/dine/c/lHJ0-bAkwbg" target="_blank" class="btn-primary">Prenota Ora</a>
+          <a href="tel:0444477278" class="btn-outline">Chiama</a>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <a href="https://www.google.com/maps/place/Prosciutteria+Taverna+Dei+Baldi/@45.5216,11.3456,17z" target="_blank" class="map-placeholder">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#A0522D" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          <span>Corso Mazzini 29, Arzignano</span>
+          <small>Apri in Google Maps →</small>
+        </a>
+
+        <div style="margin-top:2rem; padding:1.8rem; background:var(--parchment); border:1px solid var(--warm-tan);">
+          <p style="font-size:0.68rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--terracotta); margin-bottom:1rem;">Servizi Disponibili</p>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.8rem;">
+            <div style="font-size:0.88rem; color:var(--charcoal);">🌿 Tavoli all'aperto</div>
+            <div style="font-size:0.88rem; color:var(--charcoal);">📶 Wi-Fi gratuito</div>
+            <div style="font-size:0.88rem; color:var(--charcoal);">🐕 Cani ammessi</div>
+            <div style="font-size:0.88rem; color:var(--charcoal);">🥡 Take Away</div>
+            <div style="font-size:0.88rem; color:var(--charcoal);">🌾 Senza Glutine</div>
+            <div style="font-size:0.88rem; color:var(--charcoal);">🥛 Senza Lattosio</div>
+          </div>
+        </div>
+
+        <div style="margin-top:1.5rem; padding:1.5rem; background:var(--dark-wood); color:var(--cream); text-align:center;">
+          <p style="font-family:'Playfair Display',serif; font-style:italic; font-size:0.95rem; line-height:1.6; opacity:0.85;">«Locale piccolo, prodotti di qualità e Senza glutine. Ottimi vini e birre artigianali da abbinare alle Bruschette Gourmet. Tanti tipi di impasti. Dolci fatti in casa.»</p>
+          <p style="font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--warm-tan); margin-top:0.8rem;">— La Taverna dei Baldi</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Taverna dei Baldi</span>
+  <p>Prosciutteria · Bruschetteria · Osteria<br>
+  Corso Giuseppe Mazzini 29 · 36071 Arzignano (VI)<br>
+  <a href="tel:0444477278">0444 477278</a> &nbsp;·&nbsp;
+  <a href="https://mycontactlessmenu.mycia.it/r/q/D5iLOQsN1/menu" target="_blank">Menù Online</a></p>
+  <div class="footer-divider"></div>
+  <p style="font-size:0.72rem; opacity:0.45;">Gestita con amore da Massimo ed Elisa · Arzignano, Veneto</p>
+</footer>
+
+<script>
+// Reveal on scroll
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => observer.observe(el));
+
+// Smooth active nav
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 120) cur = s.id;
+  });
+  navLinks.forEach(a => {
+    a.style.borderColor = a.getAttribute('href') === '#' + cur ? 'var(--terracotta)' : 'transparent';
+    a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--terracotta)' : '';
+  });
+});
+</script>
+</body>
+</html>
